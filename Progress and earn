@@ -1,0 +1,220 @@
+/progress-and-earn
+│
+├─ index.html          # Homepage & landing page
+├─ login.html          # Login / signup page
+├─ dashboard.html      # Role-based dashboard
+├─ jobs.html           # Job posting / browsing page
+├─ css/
+│   └─ style.css
+├─ js/
+│   └─ app.js
+├─ firebase-config.js  # Firebase setup
+1️⃣ index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress and Earn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Progress and Earn</h1>
+    <p>Dog Walking • Babysitting • In-App Payments</p>
+    <a href="login.html" class="btn">Get Started</a>
+  </header>
+
+  <section>
+    <h2>What is Progress and Earn?</h2>
+    <p>A safe platform connecting parents, youth, teens, and adults for dog walking and babysitting with built-in parental controls and secure payments.</p>
+  </section>
+
+  <section>
+    <h2>How it Works</h2>
+    <div class="grid">
+      <div class="card"><strong>Youth (11–15)</strong><br>Parent approved jobs, monitored chat/calls, $5–$50 max per job</div>
+      <div class="card"><strong>Teen (16–17)</strong><br>Limited hours, parent consent, $100 max per job</div>
+      <div class="card"><strong>Young Adult (18–26)</strong><br>Full access, direct payments, $1,000–$20,000 per job</div>
+      <div class="card"><strong>Parents / Pet Owners</strong><br>Post jobs, approve minors, track jobs, control wallets</div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Join the Waitlist</h2>
+    <p>Be the first to experience Progress and Earn.</p>
+    <button onclick="window.location.href='login.html'">Sign Up</button>
+  </section>
+
+  <footer>
+    <p>© 2026 Progress and Earn. Helping youth grow while helping communities thrive.</p>
+  </footer>
+</body>
+</html>
+2️⃣ login.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Progress and Earn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Sign Up / Login</h2>
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="number" id="age" placeholder="Age" required>
+      <select id="role">
+        <option value="youth">Youth (11–15)</option>
+        <option value="teen">Teen (16–17)</option>
+        <option value="adult">Young Adult (18–26)</option>
+        <option value="parent">Parent / Pet Owner</option>
+      </select>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign Up / Login</button>
+    </form>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+3️⃣ dashboard.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Progress and Earn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Welcome, <span id="userName"></span></h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <section>
+    <h2>Post or Browse Jobs</h2>
+    <a href="jobs.html" class="btn">Go to Jobs</a>
+  </section>
+
+  <section>
+    <h2>Parent Dashboard / Wallet</h2>
+    <div id="walletInfo"></div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+4️⃣ jobs.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs - Progress and Earn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Available Jobs</h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </header>
+
+  <section>
+    <h2>Post a Job</h2>
+    <form id="jobForm">
+      <select id="jobType">
+        <option value="dog">Dog Walking</option>
+        <option value="babysitting">Babysitting</option>
+      </select>
+      <input type="text" id="details" placeholder="Details / Duration / Instructions" required>
+      <input type="number" id="rate" placeholder="Rate ($)" required>
+      <button type="submit">Post Job</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Browse Jobs</h2>
+    <div id="jobList"></div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+5️⃣ css/style.css
+body { font-family: sans-serif; margin:0; background:#f8fafc; color:#0f172a; }
+header { background:#0f172a; color:white; padding:2rem; text-align:center; }
+header a { color:#2563eb; text-decoration:none; font-weight:bold; }
+section { padding:2rem 1rem; max-width:900px; margin:auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+.card { background:white; padding:1rem; border-radius:10px; box-shadow:0 5px 10px rgba(0,0,0,.05); }
+.btn { background:#2563eb; color:white; padding:.75rem 1.5rem; border:none; border-radius:8px; cursor:pointer; }
+.login-container { max-width:400px; margin:5rem auto; background:white; padding:2rem; border-radius:12px; box-shadow:0 5px 10px rgba(0,0,0,.05); }
+input, select, button { display:block; width:100%; margin-bottom:1rem; padding:.75rem; border-radius:6px; border:1px solid #ccc; }
+6️⃣ js/app.js (Front-end functionality)
+// Simulated user storage
+let currentUser = null;
+let users = [];
+let jobs = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const signupForm = document.getElementById('signupForm');
+  if (signupForm) {
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const age = parseInt(document.getElementById('age').value);
+      const role = document.getElementById('role').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      currentUser = { name, age, role, email, password, wallet: 0 };
+      users.push(currentUser);
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      window.location.href = 'dashboard.html';
+    });
+  }
+
+  if (document.getElementById('userName')) {
+    currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) window.location.href = 'login.html';
+    document.getElementById('userName').innerText = currentUser.name;
+    document.getElementById('walletInfo').innerText = `Wallet Balance: $${currentUser.wallet}`;
+  }
+
+  const jobForm = document.getElementById('jobForm');
+  if (jobForm) {
+    jobForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const jobType = document.getElementById('jobType').value;
+      const details = document.getElementById('details').value;
+      const rate = parseInt(document.getElementById('rate').value);
+      const newJob = { jobType, details, rate, postedBy: currentUser.name };
+      jobs.push(newJob);
+      renderJobs();
+      jobForm.reset();
+    });
+  }
+
+  renderJobs();
+});
+
+function renderJobs() {
+  const jobList = document.getElementById('jobList');
+  if (!jobList) return;
+  jobList.innerHTML = '';
+  jobs.forEach(job => {
+    const div = document.createElement('div');
+    div.classList.add('card');
+    div.innerHTML = `<strong>${job.jobType}</strong><br>${job.details}<br>Rate: $${job.rate}<br>Posted by: ${job.postedBy}`;
+    jobList.appendChild(div);
+  });
+}
+
+function logout() {
+  localStorage.removeItem('currentUser');
+  window.location.href = 'login.html';
+}
